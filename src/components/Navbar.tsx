@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Logo from "@/components/Logo";
 
 const navItems = [
   { label: "Acasă", href: "#" },
@@ -10,42 +11,15 @@ const navItems = [
   { label: "Contacte", href: "#contacte" },
 ];
 
-const HexLogo = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 48 48" className={className} fill="none">
-    <polygon
-      points="24,2 44,14 44,34 24,46 4,34 4,14"
-      className="fill-primary"
-    />
-    <text
-      x="24"
-      y="32"
-      textAnchor="middle"
-      className="fill-primary-foreground font-heading"
-      fontSize="24"
-      fontWeight="700"
-    >
-      6
-    </text>
-  </svg>
-);
-
 const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
-      <div className="container flex items-center justify-between h-16">
+      <div className="container flex items-center justify-between h-20">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5">
-          <HexLogo className="w-9 h-9" />
-          <div className="leading-tight">
-            <span className="block text-sm font-bold text-foreground tracking-tight">
-              ȘP Nr. 6
-            </span>
-            <span className="block text-[11px] text-muted-foreground tracking-wide">
-              CHIȘINĂU
-            </span>
-          </div>
+        <a href="#" className="flex items-center" aria-label="IP Școala Profesională Nr. 6">
+          <Logo className="h-12" />
         </a>
 
         {/* Desktop nav */}
@@ -54,14 +28,14 @@ const Navbar = () => {
             <a
               key={item.label}
               href={item.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
             >
               {item.label}
             </a>
           ))}
           <a
             href="#admitere"
-            className="inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-brand-mid transition-colors"
+            className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold rounded-lg bg-primary text-primary-foreground hover:bg-brand-deep transition-colors"
           >
             Aplică acum
           </a>
@@ -70,7 +44,7 @@ const Navbar = () => {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden p-2 text-foreground"
+          className="md:hidden p-2 text-primary"
           aria-label="Toggle menu"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -92,7 +66,7 @@ const Navbar = () => {
                   key={item.label}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="text-sm font-medium text-muted-foreground hover:text-foreground py-2"
+                  className="text-sm font-medium text-muted-foreground hover:text-primary py-2"
                 >
                   {item.label}
                 </a>
@@ -100,7 +74,7 @@ const Navbar = () => {
               <a
                 href="#admitere"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-lg bg-primary text-primary-foreground mt-2"
+                className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold rounded-lg bg-primary text-primary-foreground mt-2"
               >
                 Aplică acum
               </a>

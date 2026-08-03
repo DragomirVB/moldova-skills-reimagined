@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ["Onest", "sans-serif"],
-        body: ["Onest", "sans-serif"],
+        heading: ["Manrope", "sans-serif"],
+        body: ["Manrope", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,10 +52,12 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         brand: {
+          ink: "hsl(var(--brand-ink))",
           deep: "hsl(var(--brand-deep))",
           mid: "hsl(var(--brand-mid))",
           bright: "hsl(var(--brand-bright))",
           accent: "hsl(var(--brand-accent))",
+          cyan: "hsl(var(--brand-cyan))",
           pale: "hsl(var(--brand-pale))",
           surface: "hsl(var(--brand-surface))",
         },

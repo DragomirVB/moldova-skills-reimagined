@@ -1,54 +1,37 @@
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import Logo from "@/components/Logo";
 
 const Footer = () => {
   return (
-    <footer id="contacte" className="bg-primary text-primary-foreground">
-      <div className="container py-16">
+    <footer
+      id="contacte"
+      className="relative bg-brand-ink text-primary-foreground overflow-hidden"
+    >
+      <div className="absolute inset-0 bg-circuit-tile opacity-[0.12]" />
+
+      <div className="container py-16 relative z-10">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2.5 mb-4">
-              <svg viewBox="0 0 48 48" className="w-9 h-9" fill="none">
-                <polygon
-                  points="24,2 44,14 44,34 24,46 4,34 4,14"
-                  className="fill-primary-foreground"
-                />
-                <text
-                  x="24"
-                  y="32"
-                  textAnchor="middle"
-                  className="fill-primary font-heading"
-                  fontSize="24"
-                  fontWeight="700"
-                >
-                  6
-                </text>
-              </svg>
-              <div className="leading-tight">
-                <span className="block text-sm font-bold tracking-tight">
-                  ȘP Nr. 6
-                </span>
-                <span className="block text-[11px] opacity-60 tracking-wide">
-                  CHIȘINĂU
-                </span>
-              </div>
-            </div>
+            <Logo className="h-14 mb-5" inverted />
             <p className="text-sm opacity-60 leading-relaxed">
-              Formăm specialiști pentru industria de mâine din Republica
-              Moldova.
+              Educație practică, tehnologie modernă, oportunități reale —
+              pentru viitorul Republicii Moldova.
             </p>
           </div>
 
           {/* Quick links */}
           <div>
-            <h4 className="text-sm font-bold mb-4 tracking-wide">NAVIGARE</h4>
+            <h4 className="text-sm font-extrabold mb-4 tracking-wide text-brand-cyan">
+              NAVIGARE
+            </h4>
             <ul className="space-y-2.5">
               {["Acasă", "Programe", "Admitere", "Activități", "Proiecte"].map(
                 (item) => (
                   <li key={item}>
                     <a
                       href="#"
-                      className="text-sm opacity-60 hover:opacity-100 transition-opacity"
+                      className="text-sm opacity-60 hover:opacity-100 hover:text-brand-cyan transition-all"
                     >
                       {item}
                     </a>
@@ -60,7 +43,9 @@ const Footer = () => {
 
           {/* Programs */}
           <div>
-            <h4 className="text-sm font-bold mb-4 tracking-wide">PROGRAME</h4>
+            <h4 className="text-sm font-extrabold mb-4 tracking-wide text-brand-cyan">
+              PROGRAME
+            </h4>
             <ul className="space-y-2.5">
               {[
                 "Electrician",
@@ -72,7 +57,7 @@ const Footer = () => {
                 <li key={item}>
                   <a
                     href="#"
-                    className="text-sm opacity-60 hover:opacity-100 transition-opacity"
+                    className="text-sm opacity-60 hover:opacity-100 hover:text-brand-cyan transition-all"
                   >
                     {item}
                   </a>
@@ -83,22 +68,24 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-bold mb-4 tracking-wide">CONTACTE</h4>
+            <h4 className="text-sm font-extrabold mb-4 tracking-wide text-brand-cyan">
+              CONTACTE
+            </h4>
             <ul className="space-y-3">
-              <li className="flex items-start gap-2.5 text-sm opacity-60">
-                <MapPin size={16} className="flex-shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2.5 text-sm opacity-70">
+                <MapPin size={16} className="flex-shrink-0 mt-0.5 text-brand-cyan" />
                 <span>Chișinău, Republica Moldova</span>
               </li>
-              <li className="flex items-start gap-2.5 text-sm opacity-60">
-                <Phone size={16} className="flex-shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2.5 text-sm opacity-70">
+                <Phone size={16} className="flex-shrink-0 mt-0.5 text-brand-cyan" />
                 <span>+373 22 XXX XXX</span>
               </li>
-              <li className="flex items-start gap-2.5 text-sm opacity-60">
-                <Mail size={16} className="flex-shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2.5 text-sm opacity-70">
+                <Mail size={16} className="flex-shrink-0 mt-0.5 text-brand-cyan" />
                 <span>info@sp6.md</span>
               </li>
-              <li className="flex items-start gap-2.5 text-sm opacity-60">
-                <Clock size={16} className="flex-shrink-0 mt-0.5" />
+              <li className="flex items-start gap-2.5 text-sm opacity-70">
+                <Clock size={16} className="flex-shrink-0 mt-0.5 text-brand-cyan" />
                 <span>Luni–Vineri: 08:00–17:00</span>
               </li>
             </ul>
@@ -107,17 +94,17 @@ const Footer = () => {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-primary-foreground/10">
+      <div className="border-t border-brand-cyan/15 relative z-10">
         <div className="container py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs opacity-40">
+          <p className="text-xs opacity-50">
             © 2026 IP Școala Profesională Nr. 6, Chișinău. Toate drepturile
-            rezervate.
+            rezervate. · sp6.md
           </p>
           <div className="flex gap-5">
-            <a href="#" className="text-xs opacity-40 hover:opacity-70 transition-opacity">
+            <a href="#" className="text-xs opacity-50 hover:text-brand-cyan hover:opacity-100 transition-all">
               Transparență
             </a>
-            <a href="#" className="text-xs opacity-40 hover:opacity-70 transition-opacity">
+            <a href="#" className="text-xs opacity-50 hover:text-brand-cyan hover:opacity-100 transition-all">
               Bibliotecă
             </a>
           </div>
