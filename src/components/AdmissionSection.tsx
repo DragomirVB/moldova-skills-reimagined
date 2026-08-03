@@ -48,9 +48,9 @@ const AdmissionSection = () => {
 
             <a
               href="#contacte"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:bg-brand-mid transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm hover:bg-brand-deep transition-colors"
             >
-              Înscrie-te acum
+              Înscrie-te acum!
               <ArrowRight size={16} />
             </a>
           </motion.div>
@@ -68,8 +68,8 @@ const AdmissionSection = () => {
                   transition={{ delay: i * 0.15, duration: 0.4 }}
                   className="flex gap-5 items-start"
                 >
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
-                    <Icon size={20} className="text-brand-bright" />
+                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-primary flex items-center justify-center ring-2 ring-brand-cyan/40">
+                    <Icon size={20} className="text-brand-cyan" />
                   </div>
                   <div>
                     <span className="text-xs font-bold text-brand-accent tracking-wider">
