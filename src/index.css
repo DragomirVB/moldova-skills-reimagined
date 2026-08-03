@@ -99,14 +99,14 @@
   }
 
   .bg-circuit-pattern {
-    background-image: url("/__l5e/assets-v1/cb995f0e-89e6-40e9-910a-f7d579ae011c/pattern-circuit.svg");
+    background-image: url("/brand/pattern.svg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
   }
 
   .bg-circuit-tile {
-    background-image: url("/__l5e/assets-v1/cb995f0e-89e6-40e9-910a-f7d579ae011c/pattern-circuit.svg");
+    background-image: url("/brand/pattern.svg");
     background-size: 900px auto;
     background-repeat: repeat;
   }
