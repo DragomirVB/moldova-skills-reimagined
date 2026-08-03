@@ -18,7 +18,7 @@ const HeroSection = () => {
   return (
     <section className="relative min-h-[88vh] flex items-center bg-hero overflow-hidden">
       {/* Circuit pattern (brand book) */}
-      <div className="absolute inset-0 bg-circuit-pattern opacity-25" />
+      <div className="absolute inset-0 bg-circuit-pattern opacity-[0.14]" />
 
       {/* Cyan glow */}
       <div
