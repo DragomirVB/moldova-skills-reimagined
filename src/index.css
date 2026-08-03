@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,59 +6,63 @@
 
 @layer base {
   :root {
-    --font-heading: 'Onest', sans-serif;
-    --font-body: 'Onest', sans-serif;
+    --font-heading: 'Manrope', sans-serif;
+    --font-body: 'Manrope', sans-serif;
 
+    /* Brand palette (Brandbook SP6)
+       #003986 navy · #09D9EB cyan · #C5E1FF pale · #0E2244 deep · #050A1E ink */
     --background: 0 0% 100%;
-    --foreground: 213 75% 19%;
+    --foreground: 220 66% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 213 75% 19%;
+    --card-foreground: 220 66% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 213 75% 19%;
+    --popover-foreground: 220 66% 16%;
 
-    --primary: 213 75% 19%;
+    --primary: 214 100% 26%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 213 63% 95%;
-    --secondary-foreground: 213 75% 19%;
+    --secondary: 213 100% 92%;
+    --secondary-foreground: 214 100% 26%;
 
-    --muted: 213 30% 96%;
-    --muted-foreground: 215 18% 46%;
+    --muted: 213 100% 97%;
+    --muted-foreground: 215 25% 42%;
 
-    --accent: 217 91% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 184 89% 48%;
+    --accent-foreground: 228 71% 7%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 213 30% 90%;
-    --input: 213 30% 90%;
-    --ring: 216 63% 48%;
+    --border: 213 60% 90%;
+    --input: 213 60% 90%;
+    --ring: 214 100% 26%;
 
     --radius: 0.5rem;
 
     /* Brand-specific tokens */
-    --brand-deep: 213 75% 19%;
-    --brand-mid: 216 68% 33%;
-    --brand-bright: 216 63% 48%;
-    --brand-accent: 217 91% 60%;
-    --brand-pale: 213 63% 95%;
-    --brand-surface: 210 20% 98%;
+    --brand-ink: 228 71% 7%;
+    --brand-deep: 220 66% 16%;
+    --brand-mid: 214 100% 26%;
+    --brand-bright: 214 100% 34%;
+    --brand-accent: 214 100% 26%;
+    --brand-cyan: 184 89% 48%;
+    --brand-pale: 213 100% 89%;
+    --brand-surface: 213 100% 97%;
 
-    --hero-gradient: linear-gradient(135deg, hsl(213 75% 19%) 0%, hsl(216 68% 33%) 60%, hsl(216 63% 48%) 100%);
-    --card-shadow: 0 4px 24px -4px hsl(213 75% 19% / 0.08);
-    --card-shadow-hover: 0 12px 32px -8px hsl(213 75% 19% / 0.15);
+    --hero-gradient: linear-gradient(135deg, hsl(228 71% 7%) 0%, hsl(220 66% 16%) 45%, hsl(214 100% 26%) 100%);
+    --card-shadow: 0 4px 24px -4px hsl(214 100% 26% / 0.10);
+    --card-shadow-hover: 0 12px 32px -8px hsl(214 100% 26% / 0.20);
 
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-foreground: 220 66% 16%;
+    --sidebar-primary: 214 100% 26%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 100% 92%;
+    --sidebar-accent-foreground: 214 100% 26%;
+    --sidebar-border: 213 60% 90%;
+    --sidebar-ring: 184 89% 48%;
   }
 }
 
@@ -77,12 +81,14 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.015em;
   }
 }
 
 @layer utilities {
   .text-gradient-hero {
-    background: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(216 63% 48%) 100%);
+    background: linear-gradient(120deg, hsl(184 89% 48%) 0%, hsl(213 100% 89%) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -92,10 +98,16 @@
     background: var(--hero-gradient);
   }
 
-  .bg-grid-pattern {
-    background-image:
-      linear-gradient(hsl(213 75% 25% / 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(213 75% 25% / 0.3) 1px, transparent 1px);
-    background-size: 48px 48px;
+  .bg-circuit-pattern {
+    background-image: url("/__l5e/assets-v1/cb995f0e-89e6-40e9-910a-f7d579ae011c/pattern-circuit.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .bg-circuit-tile {
+    background-image: url("/__l5e/assets-v1/cb995f0e-89e6-40e9-910a-f7d579ae011c/pattern-circuit.svg");
+    background-size: 900px auto;
+    background-repeat: repeat;
   }
 }
