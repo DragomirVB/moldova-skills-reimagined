@@ -1,8 +1,6 @@
-import logoAsset from "@/assets/logo-principal.svg.asset.json";
-
 type LogoProps = {
   className?: string;
-  /** Inverted (for dark backgrounds) renders the logo in white/cyan */
+  /** Inverted (for dark backgrounds) renders the logo in white */
   inverted?: boolean;
 };
 
@@ -13,7 +11,7 @@ type LogoProps = {
  */
 const Logo = ({ className = "h-10", inverted = false }: LogoProps) => (
   <img
-    src={logoAsset.url}
+    src="/brand/logo.svg"
     alt="IP Școala Profesională Nr. 6"
     className={`${className} w-auto ${inverted ? "brightness-0 invert" : ""}`}
     loading="eager"
