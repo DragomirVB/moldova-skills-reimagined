@@ -91,10 +91,10 @@ const ProgramsSection = () => {
                 className="group relative bg-card rounded-xl border border-border p-6 shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1"
               >
                 {/* Top accent line */}
-                <div className="absolute top-0 left-6 right-6 h-[3px] rounded-b-full bg-brand-bright opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute top-0 left-6 right-6 h-[3px] rounded-b-full bg-brand-cyan opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                <div className="w-11 h-11 rounded-lg bg-secondary flex items-center justify-center mb-4">
-                  <Icon size={20} className="text-brand-bright" />
+                <div className="w-11 h-11 rounded-lg bg-secondary flex items-center justify-center mb-4 group-hover:bg-brand-cyan transition-colors">
+                  <Icon size={20} className="text-primary" />
                 </div>
 
                 <h3 className="text-lg font-bold text-foreground mb-2">

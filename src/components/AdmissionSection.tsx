@@ -24,8 +24,9 @@ const steps = [
 
 const AdmissionSection = () => {
   return (
-    <section id="admitere" className="py-20 lg:py-28">
-      <div className="container">
+    <section id="admitere" className="relative py-20 lg:py-28 overflow-hidden">
+      <div className="absolute inset-0 bg-circuit-tile opacity-[0.06]" />
+      <div className="container relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left: Info */}
           <motion.div
