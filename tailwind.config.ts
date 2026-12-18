@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: ["./index.html", "./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
     container: {
@@ -13,7 +13,9 @@ export default {
       },
     },
     extend: {
+      maxWidth: { site: "1240px" },
       fontFamily: {
+        sans: ["Manrope", "system-ui", "sans-serif"],
         heading: ["Manrope", "sans-serif"],
         body: ["Manrope", "sans-serif"],
       },
@@ -51,16 +53,7 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        brand: {
-          ink: "hsl(var(--brand-ink))",
-          deep: "hsl(var(--brand-deep))",
-          mid: "hsl(var(--brand-mid))",
-          bright: "hsl(var(--brand-bright))",
-          accent: "hsl(var(--brand-accent))",
-          cyan: "hsl(var(--brand-cyan))",
-          pale: "hsl(var(--brand-pale))",
-          surface: "hsl(var(--brand-surface))",
-        },
+        brand: { DEFAULT: "#003986", dark: "#0E2244", cyan: "#09D9EB", light: "#C5E1FF", tint: "#F3F8FF", ink: "#050A1E", muted: "#4A5878" },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
