@@ -1,27 +1,45 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import { useEffect } from "react";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
+import Layout from "./components/Layout";
+import Acasa from "./pages/Acasa";
+import Admitere from "./pages/Admitere";
+import Contacte from "./pages/Contacte";
+import Despre from "./pages/Despre";
+import Elevi from "./pages/Elevi";
+import Meserii from "./pages/Meserii";
+import Noutati from "./pages/Noutati";
+import Transparenta from "./pages/Transparenta";
 
-const queryClient = new QueryClient();
+function SusLaSchimbare() {
+  const { pathname } = useLocation();
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  return null;
+}
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+function Negasit() {
+  return (
+    <section className="max-w-site mx-auto px-6 py-24 flex flex-col gap-4">
+      <h1 className="text-4xl text-brand">Pagina nu a fost găsită</h1>
+      <Link to="/" className="font-extrabold">Înapoi la pagina principală →</Link>
+    </section>
+  );
+}
 
-export default App;
+export default function App() {
+  return (
+    <Layout>
+      <SusLaSchimbare />
+      <Routes>
+        <Route path="/" element={<Acasa />} />
+        <Route path="/despre" element={<Despre />} />
+        <Route path="/meserii" element={<Meserii />} />
+        <Route path="/admitere" element={<Admitere />} />
+        <Route path="/elevi" element={<Elevi />} />
+        <Route path="/noutati" element={<Noutati />} />
+        <Route path="/transparenta" element={<Transparenta />} />
+        <Route path="/contacte" element={<Contacte />} />
+        <Route path="*" element={<Negasit />} />
+      </Routes>
+    </Layout>
+  );
+}
