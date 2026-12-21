@@ -5,6 +5,7 @@ import Acasa from "./pages/Acasa";
 import Admitere from "./pages/Admitere";
 import Contacte from "./pages/Contacte";
 import Despre from "./pages/Despre";
+import Educatie from "./pages/Educatie";
 import Elevi from "./pages/Elevi";
 import Meserii from "./pages/Meserii";
 import Noutati from "./pages/Noutati";
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/" element={<Acasa />} />
         <Route path="/despre" element={<Despre />} />
         <Route path="/meserii" element={<Meserii />} />
+        <Route path="/educatie" element={<Educatie />} />
         <Route path="/admitere" element={<Admitere />} />
         <Route path="/elevi" element={<Elevi />} />
         <Route path="/noutati" element={<Noutati />} />
