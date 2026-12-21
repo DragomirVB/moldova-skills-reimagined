@@ -41,7 +41,7 @@ export default function Admitere() {
         </div>
       </section>
 
-      <section className="max-w-site mx-auto px-6 py-16 flex flex-col gap-7">
+      <section id="pasi" className="max-w-site mx-auto px-6 py-16 flex flex-col gap-7">
         <h2 className="text-4xl text-brand">Cum te înscrii, în 4 pași</h2>
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {PASI.map(([t, d], i) => (
@@ -55,7 +55,7 @@ export default function Admitere() {
         </ol>
       </section>
 
-      <section className="bg-brand-tint">
+      <section id="acte" className="bg-brand-tint">
         <div className="max-w-site mx-auto px-6 py-16 flex flex-wrap gap-10">
           <div className="flex-[1_1_560px] flex flex-col gap-4">
             <h2 className="text-3xl text-brand">Actele necesare</h2>
@@ -64,12 +64,12 @@ export default function Admitere() {
             </ul>
           </div>
           <div className="flex-[0_1_380px] flex flex-col gap-5">
-            <div className="bg-white rounded-2xl p-7 flex flex-col gap-2.5">
+            <div id="comisia" className="bg-white rounded-2xl p-7 flex flex-col gap-2.5 scroll-mt-6">
               <h3 className="text-xl text-brand">Comisia de admitere</h3>
               <p className="leading-loose">Luni – sâmbătă: 8:00 – 16:30<br />Pauză: 12:00 – 12:30<br />Duminică: zi de odihnă</p>
               <p className="leading-loose">str. Alba Iulia 75/7<br />{CONTACT.telefoane.join(" · ")}</p>
             </div>
-            <div className="bg-brand-dark text-white rounded-2xl p-7 flex flex-col gap-2.5">
+            <div id="camin" className="bg-brand-dark text-white rounded-2xl p-7 flex flex-col gap-2.5 scroll-mt-6">
               <h3 className="text-xl text-brand-cyan">Cămin pentru elevi</h3>
               <p className="leading-relaxed">Elevii din afara Chișinăului primesc loc în cămin. Facilități: bursă, prânz gratuit, cursuri opționale și secții sportive.</p>
             </div>
@@ -77,7 +77,7 @@ export default function Admitere() {
         </div>
       </section>
 
-      <section className="max-w-site mx-auto px-6 py-16 flex flex-col gap-6">
+      <section id="documente" className="max-w-site mx-auto px-6 py-16 flex flex-col gap-6">
         <h2 className="text-3xl text-brand">Documente de admitere</h2>
         <div className="grid md:grid-cols-2 gap-4">
           {["Regulamentul de organizare și desfășurare a admiterii [ediția în vigoare]", "Planul de înmatriculare 2026 [de încărcat]"].map((d) => (
@@ -91,7 +91,7 @@ export default function Admitere() {
         </div>
       </section>
 
-      <section className="bg-brand-light">
+      <section id="intrebari" className="bg-brand-light">
         <div className="max-w-site mx-auto px-6 py-16 flex flex-col gap-5">
           <h2 className="text-3xl text-brand">Întrebări frecvente</h2>
           <div className="grid md:grid-cols-2 gap-4">
