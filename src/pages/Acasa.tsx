@@ -12,14 +12,22 @@ export default function Acasa() {
 
   return (
     <>
-      <section className="relative overflow-hidden">
-        <img src="/img/decor.svg" alt="" aria-hidden="true" className="absolute -right-56 -top-40 w-[900px] opacity-35 pointer-events-none" />
-        <div className="relative max-w-site mx-auto px-6 py-16 md:py-20 flex flex-wrap gap-12 items-center">
-          <div className="flex-[1_1_520px] flex flex-col gap-6">
-            <h1 className="text-5xl md:text-7xl leading-none text-brand">
+      <section className="relative overflow-hidden bg-brand-dark">
+        <img
+          src="/img/hero_cladire.jpg"
+          alt="Clădirea Școlii Profesionale nr. 6 din Chișinău"
+          className="absolute inset-0 w-full h-full object-cover object-center md:object-[20%_center]"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#003986]/50 via-[#0E2244]/70 to-[#0E2244]/90 md:bg-gradient-to-r md:from-[#0E2244]/95 md:via-[#003986]/70 md:to-[#003986]/10"
+          aria-hidden="true"
+        />
+        <div className="relative max-w-site mx-auto px-6 min-h-[560px] md:min-h-[600px] flex items-end md:items-center py-12 md:py-20">
+          <div className="max-w-xl flex flex-col gap-6 text-white">
+            <h1 className="text-5xl md:text-7xl leading-none text-white">
               ÎNVĂȚĂM PENTRU <span className="text-brand-cyan">VIITOR</span>
             </h1>
-            <ul className="grid grid-cols-2 gap-4 max-w-xl font-bold">
+            <ul className="grid grid-cols-2 gap-4 font-bold">
               {AVANTAJE.map((a) => (
                 <li key={a} className="flex gap-3 items-center">
                   <span className="w-3 h-3 rounded-full bg-brand-cyan shrink-0" aria-hidden="true" />
@@ -28,16 +36,9 @@ export default function Acasa() {
               ))}
             </ul>
             <div className="flex flex-wrap gap-4 mt-2">
-              <Link to="/admitere" className="bg-brand text-white hover:text-white hover:bg-brand-dark px-7 py-4 rounded-lg font-extrabold">Înscrie-te acum</Link>
-              <Link to="/meserii" className="border-2 border-brand text-brand px-6 py-3.5 rounded-lg font-extrabold">Vezi meseriile</Link>
+              <Link to="/admitere" className="bg-brand-cyan text-brand-ink hover:text-brand-ink hover:bg-white px-7 py-4 rounded-lg font-extrabold">Înscrie-te acum</Link>
+              <Link to="/meserii" className="border-2 border-white text-white hover:text-brand-cyan hover:border-brand-cyan px-6 py-3.5 rounded-lg font-extrabold">Vezi meseriile</Link>
             </div>
-          </div>
-          <div className="flex-[0_1_460px] flex justify-center w-full">
-            <img
-              src="/img/cladire_centru.jpg"
-              alt="Clădirea Școlii Profesionale nr. 6, filiala Centru"
-              className="w-full max-w-[528px] aspect-square rounded-full border-8 border-brand-cyan object-cover bg-brand-light"
-            />
           </div>
         </div>
       </section>
