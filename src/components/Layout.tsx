@@ -5,10 +5,11 @@ import { CONTACT, FILIALE } from "../data/continut";
 const MENIU = [
   { titlu: "Despre noi", href: "/despre" },
   { titlu: "Meserii", href: "/meserii" },
-  { titlu: "Admitere", href: "/admitere" },
+  { titlu: "Educație", href: "/educatie" },
   { titlu: "Elevi", href: "/elevi" },
-  { titlu: "Noutăți", href: "/noutati" },
+  { titlu: "Admitere", href: "/admitere" },
   { titlu: "Transparență", href: "/transparenta" },
+  { titlu: "Noutăți", href: "/noutati" },
   { titlu: "Contacte", href: "/contacte" },
 ];
 
@@ -27,16 +28,16 @@ export function Antet() {
           </div>
           <div className="flex gap-4 items-center">
             <a href={CONTACT.facebook} className="text-white hover:text-brand-cyan">Facebook</a>
+            <a href={CONTACT.instagram} className="text-white hover:text-brand-cyan">Instagram</a>
             <span className="bg-brand-cyan text-brand-ink px-2 py-0.5 rounded font-bold">RO</span>
-            <span>RU</span>
-            <span>EN</span>
+            <span title="Versiunea în engleză va fi adăugată după aprobarea variantei în română">EN</span>
           </div>
         </div>
       </div>
       <header className="border-b border-brand-light bg-white">
         <div className="max-w-site mx-auto px-6 py-3 flex flex-wrap gap-6 items-center justify-between">
           <Link to="/" aria-label="Pagina principală">
-            <img src="/img/logo.svg" alt="IP Școala Profesională nr. 6" className="h-20 md:h-24 w-auto" />
+            <img src="/img/logo.svg" alt="IP Școala Profesională nr. 6 din Chișinău" className="h-20 md:h-24 w-auto" />
           </Link>
           <button
             type="button"
@@ -48,7 +49,7 @@ export function Antet() {
           </button>
           <nav
             aria-label="Meniu principal"
-            className={`${deschis ? "flex" : "hidden"} lg:flex w-full lg:w-auto flex-col lg:flex-row flex-wrap gap-4 lg:gap-7 lg:items-center font-bold`}
+            className={`${deschis ? "flex" : "hidden"} lg:flex w-full lg:w-auto flex-col lg:flex-row flex-wrap gap-4 lg:gap-5 xl:gap-7 lg:items-center font-bold`}
           >
             {MENIU.map((m) => (
               <NavLink
@@ -110,10 +111,14 @@ export function Subsol() {
             <div key={t}>{t}</div>
           ))}
           <a href={`mailto:${CONTACT.email}`} className="text-white hover:text-brand-cyan break-all">{CONTACT.email}</a>
+          <div className="mt-3 flex gap-4 font-bold">
+            <a href={CONTACT.facebook} className="text-white hover:text-brand-cyan">Facebook</a>
+            <a href={CONTACT.instagram} className="text-white hover:text-brand-cyan">Instagram</a>
+          </div>
         </div>
       </div>
       <div className="max-w-site mx-auto px-6 py-5 border-t border-[#1b3463] flex flex-wrap justify-between gap-3 text-sm text-brand-light">
-        <span>© 2026 IP Școala Profesională nr. 6</span>
+        <span>© 2026 IP Școala Profesională nr. 6 din Chișinău</span>
         <span>Realizat de AI în Acțiune</span>
       </div>
     </footer>
