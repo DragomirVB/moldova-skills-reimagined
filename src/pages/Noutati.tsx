@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { PaginaHero } from "../components/Layout";
-import { STIRI } from "../data/continut";
+import { CONTACT, POSTURI_VACANTE, STIRI } from "../data/continut";
 
-const CATEGORII = ["Toate", "Admitere", "Proiecte", "Evenimente", "Anunțuri"];
+const CATEGORII = ["Toate", "Admitere", "Proiecte", "Evenimente", "Anunțuri", "Posturi vacante"];
 
 export default function Noutati() {
   const [cat, setCat] = useState("Toate");
@@ -10,7 +10,7 @@ export default function Noutati() {
 
   return (
     <>
-      <PaginaHero cale="Noutăți" titlu="Noutăți" text="Evenimente, proiecte, concursuri și anunțuri din viața școlii." />
+      <PaginaHero cale="Noutăți" titlu="Noutăți" text="Evenimente, proiecte, concursuri, anunțuri și posturi vacante." />
       <section className="max-w-site mx-auto px-6 pt-12 pb-20 flex flex-col gap-8">
         <div role="group" aria-label="Filtru categorii" className="flex flex-wrap gap-2 font-bold text-[15px]">
           {CATEGORII.map((c) => (
@@ -39,6 +39,24 @@ export default function Noutati() {
               </div>
               <h3 className="text-xl leading-snug">{s.titlu}</h3>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="posturi-vacante" className="bg-brand-tint">
+        <div className="max-w-site mx-auto px-6 py-16 flex flex-col gap-6">
+          <h2 className="text-4xl text-brand">Posturi vacante</h2>
+          {POSTURI_VACANTE.map((p) => (
+            <div key={p.titlu} className="bg-white border-2 border-brand-light rounded-2xl p-8 flex flex-wrap gap-8 justify-between">
+              <div className="flex-[1_1_560px] flex flex-col gap-3">
+                <span className="text-sm font-extrabold text-brand bg-brand-light self-start px-2.5 py-1 rounded-md">Anunț · {p.data}</span>
+                <h3 className="text-2xl">{p.titlu}</h3>
+                <p className="leading-relaxed">{p.text}</p>
+              </div>
+              <div className="flex-[0_1_320px] bg-brand-tint rounded-xl p-6 text-[15px] leading-relaxed">
+                <strong>Cum aplici</strong><br />Trimite CV-ul la <a href={`mailto:${CONTACT.email}`} className="break-all">{CONTACT.email}</a>, sună la {CONTACT.telefoane[0]} sau vino la str. Alba Iulia 75/7.
+              </div>
+            </div>
           ))}
         </div>
       </section>

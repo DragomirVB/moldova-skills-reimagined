@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MESERII_ACASA, STIRI } from "../data/continut";
 
-const AVANTAJE = ["Specializări relevante", "Laboratoare moderne", "Practică în companii", "Oportunități reale"];
+const AVANTAJE = ["Specializări relevante", "Ateliere moderne", "Practică în companii", "Oportunități reale"];
 
 const FILTRE = ["Toate", "2 ani", "3 ani"] as const;
 
@@ -16,11 +16,9 @@ export default function Acasa() {
         <img src="/img/decor.svg" alt="" aria-hidden="true" className="absolute -right-56 -top-40 w-[900px] opacity-35 pointer-events-none" />
         <div className="relative max-w-site mx-auto px-6 py-16 md:py-20 flex flex-wrap gap-12 items-center">
           <div className="flex-[1_1_520px] flex flex-col gap-6">
-            <span className="font-extrabold text-brand tracking-[2px] text-sm">IP ȘCOALA PROFESIONALĂ NR. 6 · CHIȘINĂU</span>
             <h1 className="text-5xl md:text-7xl leading-none text-brand">
               ÎNVĂȚĂM PENTRU <span className="text-brand-cyan">VIITOR</span>
             </h1>
-            <p className="text-xl leading-relaxed font-medium max-w-xl">Educație practică, tehnologie modernă, oportunități reale.</p>
             <ul className="grid grid-cols-2 gap-4 max-w-xl font-bold">
               {AVANTAJE.map((a) => (
                 <li key={a} className="flex gap-3 items-center">
@@ -37,7 +35,7 @@ export default function Acasa() {
           <div className="flex-[0_1_460px] flex justify-center w-full">
             <img
               src="/img/hero.jpg"
-              alt="Elevi lucrând la bancul de lucru în atelierul auto al școlii"
+              alt="Elevi lucrând în atelierul școlii"
               className="w-full max-w-[528px] aspect-square rounded-full border-8 border-brand-cyan object-cover bg-brand-light"
             />
           </div>
@@ -95,7 +93,7 @@ export default function Acasa() {
         <div className="max-w-site mx-auto px-6 py-14 flex flex-col gap-6">
           <h2 className="text-3xl text-brand">Pentru elevi</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 font-extrabold text-xl">
-            {[["Orar", "/elevi"], ["Moodle", "/elevi"], ["Anunțuri", "/noutati"], ["Psiholog", "/elevi"]].map(([t, h]) => (
+            {[["Orarul", "/elevi#orar"], ["Consiliul elevilor", "/elevi#consiliul-elevilor"], ["Biblioteca", "/elevi#biblioteca"], ["Activități extracurriculare", "/elevi#activitati"]].map(([t, h]) => (
               <Link key={t} to={h} className="bg-white rounded-2xl p-7">{t} →</Link>
             ))}
           </div>

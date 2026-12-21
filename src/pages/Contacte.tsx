@@ -8,7 +8,7 @@ export default function Contacte() {
       <PaginaHero cale="Contacte" titlu="Contacte" text="Ne găsești în două filiale din Chișinău. Sună-ne, scrie-ne sau vino direct." />
 
       <section className="max-w-site mx-auto px-6 pt-16 pb-6 grid md:grid-cols-3 gap-5">
-        <a href="tel:+37322514030" className="border-2 border-brand-light rounded-2xl p-7 flex flex-col gap-1.5 text-brand">
+        <a href="tel:+37322518243" className="border-2 border-brand-light rounded-2xl p-7 flex flex-col gap-1.5 text-brand">
           <span className="text-sm font-extrabold text-brand-muted">TELEFON</span>
           <span className="text-2xl font-extrabold">{CONTACT.telefoane[0]}</span>
           <span className="font-bold">{CONTACT.telefoane.slice(1).join(" · ")}</span>
@@ -17,11 +17,11 @@ export default function Contacte() {
           <span className="text-sm font-extrabold text-brand-muted">E-MAIL</span>
           <span className="text-lg font-extrabold break-all">{CONTACT.email}</span>
         </a>
-        <a href={CONTACT.facebook} className="border-2 border-brand-light rounded-2xl p-7 flex flex-col gap-1.5 text-brand">
+        <div className="border-2 border-brand-light rounded-2xl p-7 flex flex-col gap-1.5 text-brand">
           <span className="text-sm font-extrabold text-brand-muted">REȚELE SOCIALE</span>
-          <span className="text-2xl font-extrabold">Facebook · TikTok</span>
-          <span className="font-bold">@ipspnr6</span>
-        </a>
+          <a href={CONTACT.facebook} className="text-2xl font-extrabold">Facebook →</a>
+          <a href={CONTACT.instagram} className="text-2xl font-extrabold">Instagram →</a>
+        </div>
       </section>
 
       <section className="max-w-site mx-auto px-6 pt-6 pb-20 grid md:grid-cols-2 gap-6">
