@@ -34,8 +34,8 @@ export default function Acasa() {
           </div>
           <div className="flex-[0_1_460px] flex justify-center w-full">
             <img
-              src="/img/hero.jpg"
-              alt="Elevi lucrând în atelierul școlii"
+              src="/img/cladire_centru.jpg"
+              alt="Clădirea Școlii Profesionale nr. 6, filiala Centru"
               className="w-full max-w-[528px] aspect-square rounded-full border-8 border-brand-cyan object-cover bg-brand-light"
             />
           </div>
