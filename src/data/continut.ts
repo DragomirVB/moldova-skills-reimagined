@@ -1,7 +1,9 @@
 export const CONTACT = {
-  telefoane: ["022-51-40-30", "022-51-41-47", "022-58-02-26"],
+  // Primele două apar în antet (cerute de școală pe pagina principală).
+  telefoane: ["022-51-82-43", "022-58-02-26", "022-51-40-30", "022-51-41-47"],
   email: "ip.scoalaprofesionala.nr6@gmail.com",
   facebook: "https://www.facebook.com/sp6.md",
+  instagram: "https://www.instagram.com/ipscoalaprofesionalanr6/",
   eAdmitere: "https://eadmitere.sime.md",
 };
 
@@ -69,10 +71,24 @@ export const STIRI: Stire[] = [
   { cat: "Evenimente", data: "29 ianuarie 2026", titlu: "27 ianuarie – Ziua Internațională de Comemorare a Victimelor Holocaustului" },
   { cat: "Proiecte", data: "15 august 2025", titlu: "Inaugurarea Clasei EduLIFE la Școala Profesională nr. 6", img: "/img/n_edulife.jpg" },
   { cat: "Admitere", data: "1 august 2025", titlu: "Admiterea continuă la Școala Profesională nr. 6 din Chișinău" },
+  { cat: "Posturi vacante", data: "[data anunțului]", titlu: "Post vacant: maistru-instructor, profesor discipline de specialitate" },
   { cat: "Anunțuri", data: "28 iulie 2025", titlu: "Anunț concurs pentru ocuparea funcției de director al Școlii Profesionale nr. 6" },
 ];
 
+export const NUME_OFICIAL = "IP Școala Profesională nr. 6 din Chișinău";
+
+export const POSTURI_VACANTE = [
+  {
+    data: "[data anunțului]",
+    titlu: "Maistru-instructor, profesor discipline de specialitate",
+    text: "Meseriile: electrician-electronist auto, mecanic auto, electrogazosudor-montator, electromontator utilaje electrice, electromontator sisteme de pază, montator dispozitive radioelectronice. Cerințe: studii medii de specialitate sau superioare în domeniu, de preferat minim 1 an de experiență, cunoașterea limbii de stat.",
+  },
+];
+
 export const DOCUMENTE: [string, string, string][] = [
+  ["Acte normative", "Regulamentul-cadru al instituțiilor de învățământ profesional tehnic secundar", "MEC"],
+  ["Acte normative", "Regulamentul de organizare și desfășurare a examenului de calificare", "MEC"],
+  ["Acte normative", "Regulamentul privind stagiile de practică în învățământul profesional tehnic", "MEC"],
   ["Documente de bază", "Statutul Instituției Publice Școala Profesională nr. 6", "2024"],
   ["Documente de bază", "Planul de dezvoltare strategică 2024–2029", "2024"],
   ["Documente de bază", "Planul anual de activitate 2025–2026 [de încărcat]", "2025"],
@@ -105,7 +121,4 @@ export const DOCUMENTE: [string, string, string][] = [
   ["Examene de calificare", "Rapoarte privind rezultatele examenului de calificare 2023–2024", "2024"],
   ["Examene de calificare", "Rapoarte privind rezultatele examenului de calificare 2022–2023", "2023"],
   ["Examene de calificare", "Rapoarte privind rezultatele examenului de calificare 2021–2022", "2022"],
-  ["Acte normative", "Regulamentul-cadru al instituțiilor de învățământ profesional tehnic secundar", "MEC"],
-  ["Acte normative", "Regulamentul de organizare și desfășurare a examenului de calificare", "MEC"],
-  ["Acte normative", "Regulamentul privind stagiile de practică în învățământul profesional tehnic", "MEC"],
 ];
