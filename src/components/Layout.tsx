@@ -17,7 +17,15 @@ const MENIU: ElementMeniu[] = [
       { titlu: "Organigrama", hash: "organigrama" },
     ],
   },
-  { titlu: "Meserii", href: "/meserii" },
+  {
+    titlu: "Meserii",
+    href: "/meserii",
+    sub: [
+      { titlu: "Meserii – 3 ani", hash: "trei" },
+      { titlu: "Meserii – 2 ani", hash: "doi" },
+      { titlu: "Învățământ dual", hash: "dual" },
+    ],
+  },
   {
     titlu: "Educație",
     href: "/educatie",
@@ -44,7 +52,18 @@ const MENIU: ElementMeniu[] = [
       { titlu: "Activități extracurriculare", hash: "activitati" },
     ],
   },
-  { titlu: "Admitere", href: "/admitere" },
+  {
+    titlu: "Admitere",
+    href: "/admitere",
+    sub: [
+      { titlu: "Cum te înscrii, în 4 pași", hash: "pasi" },
+      { titlu: "Actele necesare", hash: "acte" },
+      { titlu: "Comisia de admitere", hash: "comisia" },
+      { titlu: "Cămin pentru elevi", hash: "camin" },
+      { titlu: "Documente de admitere", hash: "documente" },
+      { titlu: "Întrebări frecvente", hash: "intrebari" },
+    ],
+  },
   { titlu: "Transparență", href: "/transparenta" },
   { titlu: "Noutăți", href: "/noutati" },
   { titlu: "Contacte", href: "/contacte" },
@@ -77,13 +96,13 @@ export function Antet() {
         </div>
       </div>
       <header className="border-b border-brand-light bg-white">
-        <div className="max-w-site mx-auto px-6 py-3 flex flex-wrap gap-6 items-center justify-between">
+        <div className="max-w-site mx-auto px-6 py-3 flex flex-wrap xl:flex-nowrap gap-6 xl:gap-4 items-center justify-between">
           <Link to="/" aria-label="Pagina principală">
-            <img src="/img/logo.svg" alt="IP Școala Profesională nr. 6 din Chișinău" className="h-20 md:h-24 w-auto" />
+            <img src="/img/logo.svg" alt="IP Școala Profesională nr. 6 din Chișinău" className="h-20 md:h-24 xl:h-[72px] w-auto" />
           </Link>
           <button
             type="button"
-            className="lg:hidden border-2 border-brand-light rounded-lg px-4 py-2 font-bold text-brand"
+            className="xl:hidden border-2 border-brand-light rounded-lg px-4 py-2 font-bold text-brand"
             aria-expanded={deschis}
             onClick={() => setDeschis(!deschis)}
           >
@@ -91,7 +110,7 @@ export function Antet() {
           </button>
           <nav
             aria-label="Meniu principal"
-            className={`${deschis ? "flex" : "hidden"} lg:flex w-full lg:w-auto flex-col lg:flex-row flex-wrap gap-4 lg:gap-5 xl:gap-7 lg:items-center font-bold`}
+            className={`${deschis ? "flex" : "hidden"} xl:flex w-full xl:w-auto flex-col xl:flex-row xl:flex-nowrap gap-4 xl:gap-4 2xl:gap-5 xl:items-center font-bold xl:text-[15px]`}
           >
             {MENIU.map((m) => {
               const link = (
@@ -99,7 +118,7 @@ export function Antet() {
                   to={m.href}
                   onClick={inchide}
                   className={({ isActive }) =>
-                    `py-1.5 border-b-[3px] ${isActive ? "border-brand-cyan" : "border-transparent"} text-brand hover:text-brand-cyan`
+                    `whitespace-nowrap py-1.5 border-b-[3px] ${isActive ? "border-brand-cyan" : "border-transparent"} text-brand hover:text-brand-cyan`
                   }
                 >
                   {m.titlu}
@@ -109,32 +128,32 @@ export function Antet() {
               const e = extins === m.href;
               return (
                 <div key={m.href} className="relative group">
-                  <div className="flex items-center justify-between lg:justify-start gap-1">
+                  <div className="flex items-center justify-between xl:justify-start gap-1">
                     {link}
                     <button
                       type="button"
                       aria-label={`Subsecțiuni ${m.titlu}`}
                       aria-expanded={e}
                       onClick={() => setExtins(e ? null : m.href)}
-                      className="text-brand hover:text-brand-cyan px-2 lg:px-0.5 py-1.5 min-w-[44px] lg:min-w-0 flex justify-center"
+                      className="text-brand hover:text-brand-cyan px-2 xl:px-0.5 py-1.5 min-w-[44px] xl:min-w-0 flex justify-center"
                     >
-                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className={`transition-transform ${e ? "rotate-180" : ""} lg:group-hover:rotate-180`}>
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className={`transition-transform ${e ? "rotate-180" : ""} xl:group-hover:rotate-180`}>
                         <path d="m6 9 6 6 6-6" />
                       </svg>
                     </button>
                   </div>
                   <div
-                    className={`${e ? "flex" : "hidden"} lg:group-hover:flex lg:group-focus-within:flex flex-col
+                    className={`${e ? "flex" : "hidden"} xl:group-hover:flex xl:group-focus-within:flex flex-col
                       pl-4 border-l-2 border-brand-light mt-1 mb-2
-                      lg:absolute lg:left-0 lg:top-full lg:mt-0 lg:mb-0 lg:pl-0 lg:border-l-0 lg:pt-2 lg:z-30 lg:min-w-[280px]`}
+                      xl:absolute xl:left-0 xl:top-full xl:mt-0 xl:mb-0 xl:pl-0 xl:border-l-0 xl:pt-2 xl:z-30 xl:min-w-[280px]`}
                   >
-                    <div className="flex flex-col lg:bg-brand lg:rounded-xl lg:shadow-xl lg:py-2 lg:overflow-hidden">
+                    <div className="flex flex-col xl:bg-brand xl:rounded-xl xl:shadow-xl xl:py-2 xl:overflow-hidden">
                       {m.sub.map((sb) => (
                         <Link
                           key={sb.hash}
                           to={{ pathname: m.href, hash: sb.hash }}
                           onClick={inchide}
-                          className="py-2 lg:px-5 lg:py-2.5 text-[15px] font-bold text-brand lg:text-white hover:text-brand-cyan lg:hover:bg-brand-dark lg:hover:text-brand-cyan"
+                          className="py-2 xl:px-5 xl:py-2.5 text-[15px] font-bold text-brand xl:text-white hover:text-brand-cyan xl:hover:bg-brand-dark xl:hover:text-brand-cyan"
                         >
                           {sb.titlu}
                         </Link>
@@ -145,7 +164,7 @@ export function Antet() {
               );
             })}
             {peAdmitere && (
-              <a href={CONTACT.eAdmitere} className="bg-brand text-white hover:text-white hover:bg-brand-dark px-5 py-3.5 rounded-lg">
+              <a href={CONTACT.eAdmitere} className="bg-brand text-white hover:text-white hover:bg-brand-dark px-5 py-3.5 xl:px-4 xl:py-2.5 rounded-lg whitespace-nowrap">
                 Aplică acum
               </a>
             )}
