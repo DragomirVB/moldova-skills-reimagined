@@ -2,11 +2,48 @@ import { useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { CONTACT, FILIALE } from "../data/continut";
 
-const MENIU = [
-  { titlu: "Despre noi", href: "/despre" },
+type Sub = { titlu: string; hash: string };
+type ElementMeniu = { titlu: string; href: string; sub?: Sub[] };
+
+const MENIU: ElementMeniu[] = [
+  {
+    titlu: "Despre noi",
+    href: "/despre",
+    sub: [
+      { titlu: "Istoric", hash: "istoric" },
+      { titlu: "Misiune și viziune", hash: "misiune" },
+      { titlu: "Mesajul directorului", hash: "mesaj" },
+      { titlu: "Programe de formare profesională", hash: "programe" },
+      { titlu: "Organigrama", hash: "organigrama" },
+    ],
+  },
   { titlu: "Meserii", href: "/meserii" },
-  { titlu: "Educație", href: "/educatie" },
-  { titlu: "Elevi", href: "/elevi" },
+  {
+    titlu: "Educație",
+    href: "/educatie",
+    sub: [
+      { titlu: "Echipa managerială", hash: "echipa" },
+      { titlu: "Secții", hash: "sectii" },
+      { titlu: "Catedre", hash: "catedre" },
+      { titlu: "Planuri de studii", hash: "planuri" },
+      { titlu: "Educație incluzivă", hash: "incluziva" },
+      { titlu: "Consiliul metodico-științific", hash: "metodico" },
+      { titlu: "Consiliul de etică", hash: "consiliul-etica" },
+      { titlu: "Comisia de etică", hash: "comisia-etica" },
+      { titlu: "Psiholog", hash: "psiholog" },
+      { titlu: "Psihopedagog", hash: "psihopedagog" },
+    ],
+  },
+  {
+    titlu: "Elevi",
+    href: "/elevi",
+    sub: [
+      { titlu: "Orarul", hash: "orar" },
+      { titlu: "Consiliul elevilor", hash: "consiliul-elevilor" },
+      { titlu: "Biblioteca", hash: "biblioteca" },
+      { titlu: "Activități extracurriculare", hash: "activitati" },
+    ],
+  },
   { titlu: "Admitere", href: "/admitere" },
   { titlu: "Transparență", href: "/transparenta" },
   { titlu: "Noutăți", href: "/noutati" },
@@ -15,20 +52,25 @@ const MENIU = [
 
 export function Antet() {
   const [deschis, setDeschis] = useState(false);
+  const [extins, setExtins] = useState<string | null>(null);
   const { pathname } = useLocation();
+  const inchide = () => {
+    setDeschis(false);
+    setExtins(null);
+  };
   const peAdmitere = pathname === "/admitere";
 
   return (
     <div>
       <div className="bg-brand-dark text-white text-sm font-medium">
-        <div className="max-w-site mx-auto px-6 py-2.5 flex flex-wrap gap-x-6 gap-y-1 justify-between items-center">
+        <div className="max-w-site mx-auto px-6 py-2.5 flex gap-x-6 gap-y-1 justify-between items-center">
           <div className="flex flex-wrap gap-x-6 gap-y-1">
-            <span>{CONTACT.telefoane[0]} · {CONTACT.telefoane[1]}</span>
-            <a href={`mailto:${CONTACT.email}`} className="text-white hover:text-brand-cyan">{CONTACT.email}</a>
+            <span>{CONTACT.telefoane[0]}<span className="hidden sm:inline"> · {CONTACT.telefoane[1]}</span></span>
+            <a href={`mailto:${CONTACT.email}`} className="hidden md:inline text-white hover:text-brand-cyan">{CONTACT.email}</a>
           </div>
           <div className="flex gap-4 items-center">
-            <a href={CONTACT.facebook} className="text-white hover:text-brand-cyan">Facebook</a>
-            <a href={CONTACT.instagram} className="text-white hover:text-brand-cyan">Instagram</a>
+            <a href={CONTACT.facebook} className="hidden md:inline text-white hover:text-brand-cyan">Facebook</a>
+            <a href={CONTACT.instagram} className="hidden md:inline text-white hover:text-brand-cyan">Instagram</a>
             <span className="bg-brand-cyan text-brand-ink px-2 py-0.5 rounded font-bold">RO</span>
             <span title="Versiunea în engleză va fi adăugată după aprobarea variantei în română">EN</span>
           </div>
@@ -51,18 +93,57 @@ export function Antet() {
             aria-label="Meniu principal"
             className={`${deschis ? "flex" : "hidden"} lg:flex w-full lg:w-auto flex-col lg:flex-row flex-wrap gap-4 lg:gap-5 xl:gap-7 lg:items-center font-bold`}
           >
-            {MENIU.map((m) => (
-              <NavLink
-                key={m.href}
-                to={m.href}
-                onClick={() => setDeschis(false)}
-                className={({ isActive }) =>
-                  `py-1.5 border-b-[3px] ${isActive ? "border-brand-cyan" : "border-transparent"} text-brand hover:text-brand-cyan`
-                }
-              >
-                {m.titlu}
-              </NavLink>
-            ))}
+            {MENIU.map((m) => {
+              const link = (
+                <NavLink
+                  to={m.href}
+                  onClick={inchide}
+                  className={({ isActive }) =>
+                    `py-1.5 border-b-[3px] ${isActive ? "border-brand-cyan" : "border-transparent"} text-brand hover:text-brand-cyan`
+                  }
+                >
+                  {m.titlu}
+                </NavLink>
+              );
+              if (!m.sub) return <div key={m.href}>{link}</div>;
+              const e = extins === m.href;
+              return (
+                <div key={m.href} className="relative group">
+                  <div className="flex items-center justify-between lg:justify-start gap-1">
+                    {link}
+                    <button
+                      type="button"
+                      aria-label={`Subsecțiuni ${m.titlu}`}
+                      aria-expanded={e}
+                      onClick={() => setExtins(e ? null : m.href)}
+                      className="text-brand hover:text-brand-cyan px-2 lg:px-0.5 py-1.5 min-w-[44px] lg:min-w-0 flex justify-center"
+                    >
+                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className={`transition-transform ${e ? "rotate-180" : ""} lg:group-hover:rotate-180`}>
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div
+                    className={`${e ? "flex" : "hidden"} lg:group-hover:flex lg:group-focus-within:flex flex-col
+                      pl-4 border-l-2 border-brand-light mt-1 mb-2
+                      lg:absolute lg:left-0 lg:top-full lg:mt-0 lg:mb-0 lg:pl-0 lg:border-l-0 lg:pt-2 lg:z-30 lg:min-w-[280px]`}
+                  >
+                    <div className="flex flex-col lg:bg-brand lg:rounded-xl lg:shadow-xl lg:py-2 lg:overflow-hidden">
+                      {m.sub.map((sb) => (
+                        <Link
+                          key={sb.hash}
+                          to={{ pathname: m.href, hash: sb.hash }}
+                          onClick={inchide}
+                          className="py-2 lg:px-5 lg:py-2.5 text-[15px] font-bold text-brand lg:text-white hover:text-brand-cyan lg:hover:bg-brand-dark lg:hover:text-brand-cyan"
+                        >
+                          {sb.titlu}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
             {peAdmitere && (
               <a href={CONTACT.eAdmitere} className="bg-brand text-white hover:text-white hover:bg-brand-dark px-5 py-3.5 rounded-lg">
                 Aplică acum
