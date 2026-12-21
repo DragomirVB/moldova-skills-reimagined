@@ -44,7 +44,7 @@ function SchemaMare() {
   const bw = 270, bg = 20, bx0 = 600 - (4 * bw + 3 * bg) / 2, by = 450, bh = 250;
   const centre = BLOCURI.map((_, i) => bx0 + i * (bw + bg) + bw / 2);
   return (
-    <svg viewBox="0 0 1200 720" className="w-full h-auto" role="img" aria-labelledby="org-titlu">
+    <svg viewBox="0 0 1200 900" className="w-full h-auto" role="img" aria-labelledby="org-titlu">
       <title id="org-titlu">Organigrama IP Școala Profesională nr. 6 din Chișinău</title>
       <defs>
         <marker id="varf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -67,7 +67,7 @@ function SchemaMare() {
       <Sageata x1={530} y1={210} x2={374} y2={262} />
       <Sageata x1={670} y1={210} x2={826} y2={262} />
 
-      <line x1={600} y1={210} x2={600} y2={420} stroke={ALBASTRU} strokeWidth={3} />
+      <line x1={600} y1={210} x2={600} y2={416} stroke={ALBASTRU} strokeWidth={3} markerEnd="url(#varf)" />
       <Sageata x1={600} y1={300} x2={636} y2={300} />
       <Cutie x={640} y={270} w={170} h={60} linii={LATERALE.metodist} />
 
@@ -75,6 +75,18 @@ function SchemaMare() {
       {centre.map((c) => (
         <Sageata key={c} x1={c} y1={420} x2={c} y2={by - 4} />
       ))}
+
+      <line x1={centre[0]} y1={by + bh} x2={centre[0]} y2={by + bh + 22} stroke={ALBASTRU} strokeWidth={3} />
+      <line x1={centre[3]} y1={by + bh} x2={centre[3]} y2={by + bh + 22} stroke={ALBASTRU} strokeWidth={3} />
+      <line x1={centre[1]} y1={by + bh} x2={centre[1]} y2={by + bh + 22} stroke={ALBASTRU} strokeWidth={3} />
+      <line x1={centre[2]} y1={by + bh} x2={centre[2]} y2={by + bh + 22} stroke={ALBASTRU} strokeWidth={3} />
+      <line x1={centre[0]} y1={by + bh + 22} x2={centre[3]} y2={by + bh + 22} stroke={ALBASTRU} strokeWidth={3} />
+      <Sageata x1={600} y1={by + bh + 22} x2={600} y2={by + bh + 46} />
+      <rect x={480} y={by + bh + 50} width={240} height={64} rx={6} fill="#fff" stroke={ALBASTRU} strokeWidth={3} />
+      <text x={600} y={by + bh + 83} textAnchor="middle" dominantBaseline="middle" fontSize={28} fontWeight={800} fill="#050A1E">Elevi</text>
+      <line x1={600} y1={by + bh + 114} x2={600} y2={by + bh + 134} stroke={ALBASTRU} strokeWidth={3} strokeDasharray="6 5" />
+      <rect x={390} y={by + bh + 134} width={420} height={56} rx={6} fill="#fff" stroke={ALBASTRU} strokeWidth={3} strokeDasharray="10 7" />
+      <text x={600} y={by + bh + 163} textAnchor="middle" dominantBaseline="middle" fontSize={19} fontWeight={800} fill="#050A1E">Agenți economici · parteneri sociali</text>
 
       {BLOCURI.map((b, i) => {
         const x = bx0 + i * (bw + bg);
@@ -136,6 +148,12 @@ function SchemaMica() {
             </ul>
           </div>
         ))}
+      </div>
+      <Jos />
+      <Caseta mare>Elevi</Caseta>
+      <div className="text-brand text-2xl leading-none text-center opacity-60" aria-hidden="true">┆</div>
+      <div className="bg-white border-[3px] border-dashed border-brand rounded-md px-4 py-3 text-center font-extrabold text-brand-ink text-[15px]">
+        Agenți economici · parteneri sociali
       </div>
     </div>
   );
